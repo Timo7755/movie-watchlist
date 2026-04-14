@@ -1,0 +1,9 @@
+{
+  "name": "movie-watchlist",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "backend",
+    "packages/*"
+  ]
+}
