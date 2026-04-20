@@ -5,5 +5,8 @@
     "frontend",
     "backend",
     "packages/*"
-  ]
+  ],
+  "dependencies": {
+    "@tanstack/react-router-devtools": "^1.166.13"
+  }
 }

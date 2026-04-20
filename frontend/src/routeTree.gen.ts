@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as WatchlistRouteImport } from './routes/watchlist'
 import { Route as SearchRouteImport } from './routes/search'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as WatchlistIndexRouteImport } from './routes/watchlist.index'
 import { Route as WatchlistIdRouteImport } from './routes/watchlist.$id'
 
 const WatchlistRoute = WatchlistRouteImport.update({
@@ -29,6 +30,11 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WatchlistIndexRoute = WatchlistIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => WatchlistRoute,
+} as any)
 const WatchlistIdRoute = WatchlistIdRouteImport.update({
   id: '/$id',
   path: '/$id',
@@ -40,12 +46,13 @@ export interface FileRoutesByFullPath {
   '/search': typeof SearchRoute
   '/watchlist': typeof WatchlistRouteWithChildren
   '/watchlist/$id': typeof WatchlistIdRoute
+  '/watchlist/': typeof WatchlistIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/search': typeof SearchRoute
-  '/watchlist': typeof WatchlistRouteWithChildren
   '/watchlist/$id': typeof WatchlistIdRoute
+  '/watchlist': typeof WatchlistIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -53,13 +60,20 @@ export interface FileRoutesById {
   '/search': typeof SearchRoute
   '/watchlist': typeof WatchlistRouteWithChildren
   '/watchlist/$id': typeof WatchlistIdRoute
+  '/watchlist/': typeof WatchlistIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/search' | '/watchlist' | '/watchlist/$id'
+  fullPaths: '/' | '/search' | '/watchlist' | '/watchlist/$id' | '/watchlist/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/search' | '/watchlist' | '/watchlist/$id'
-  id: '__root__' | '/' | '/search' | '/watchlist' | '/watchlist/$id'
+  to: '/' | '/search' | '/watchlist/$id' | '/watchlist'
+  id:
+    | '__root__'
+    | '/'
+    | '/search'
+    | '/watchlist'
+    | '/watchlist/$id'
+    | '/watchlist/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -91,6 +105,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/watchlist/': {
+      id: '/watchlist/'
+      path: '/'
+      fullPath: '/watchlist/'
+      preLoaderRoute: typeof WatchlistIndexRouteImport
+      parentRoute: typeof WatchlistRoute
+    }
     '/watchlist/$id': {
       id: '/watchlist/$id'
       path: '/$id'
@@ -103,10 +124,12 @@ declare module '@tanstack/react-router' {
 
 interface WatchlistRouteChildren {
   WatchlistIdRoute: typeof WatchlistIdRoute
+  WatchlistIndexRoute: typeof WatchlistIndexRoute
 }
 
 const WatchlistRouteChildren: WatchlistRouteChildren = {
   WatchlistIdRoute: WatchlistIdRoute,
+  WatchlistIndexRoute: WatchlistIndexRoute,
 }
 
 const WatchlistRouteWithChildren = WatchlistRoute._addFileChildren(
